@@ -14,8 +14,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class ReaperSkins implements ClientModInitializer {
-    public static final String ITEM_NAME = "REAPER SWORD";
-    public static String selected = "original";
+    public static final String[] ITEMS = {"REAPER SWORD", "FROST BATTLE-AXE"};
+    public static final String[] ORIGINALS = {"reaper_original", "frost_original"};
+    public static final String[][][] SKINS = {
+            {{"original", "Original"}, {"ghost", "Ghost Reaper"}, {"dark", "Dark Reaper"}, {"smooth", "Smooth Scythe"}},
+            {{"original", "Original"}, {"glacier", "Glacier"}, {"deepfrost", "Deep Frost"}, {"crystal", "Crystal"}}};
+    public static final String[] selected = {"original", "original"};
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath("reaperskins", path);
@@ -25,10 +29,10 @@ public class ReaperSkins implements ClientModInitializer {
         return FabricLoader.getInstance().getConfigDir().resolve("reaperskins.txt");
     }
 
-    public static void select(String skin) {
-        selected = skin;
+    public static void select(int item, String skin) {
+        selected[item] = skin;
         try {
-            Files.writeString(file(), skin);
+            Files.writeString(file(), String.join("\n", selected));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -36,8 +40,12 @@ public class ReaperSkins implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        Hail.register();
         try {
-            if (Files.exists(file())) selected = Files.readString(file()).trim();
+            if (Files.exists(file())) {
+                var lines = Files.readAllLines(file());
+                for (int i = 0; i < Math.min(lines.size(), selected.length); i++) selected[i] = lines.get(i).trim();
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -46,7 +54,7 @@ public class ReaperSkins implements ClientModInitializer {
                 KeyMapping.Category.register(id("main"))));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (open.consumeClick()) {
-                if (client.screen == null) client.setScreen(new SkinScreen(false));
+                if (client.screen == null) client.setScreen(new SkinScreen(-1));
             }
         });
     }

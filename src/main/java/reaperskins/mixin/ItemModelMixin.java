@@ -13,12 +13,15 @@ import reaperskins.ReaperSkins;
 public class ItemModelMixin {
     @ModifyVariable(method = "appendItemLayers", at = @At("HEAD"), argsOnly = true)
     private ItemStack reaperskins$swapModel(ItemStack stack) {
-        if (stack.isEmpty() || ReaperSkins.selected.equals("original")
-                || !stack.getHoverName().getString().trim().equals(ReaperSkins.ITEM_NAME)) {
-            return stack;
+        if (stack.isEmpty()) return stack;
+        String name = stack.getHoverName().getString().trim();
+        for (int i = 0; i < ReaperSkins.ITEMS.length; i++) {
+            if (name.equals(ReaperSkins.ITEMS[i]) && !ReaperSkins.selected[i].equals("original")) {
+                ItemStack copy = stack.copy();
+                copy.set(DataComponents.ITEM_MODEL, ReaperSkins.id(ReaperSkins.selected[i]));
+                return copy;
+            }
         }
-        ItemStack copy = stack.copy();
-        copy.set(DataComponents.ITEM_MODEL, ReaperSkins.id(ReaperSkins.selected));
-        return copy;
+        return stack;
     }
 }
