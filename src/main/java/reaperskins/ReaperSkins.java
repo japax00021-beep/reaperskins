@@ -54,9 +54,11 @@ public class ReaperSkins implements ClientModInitializer {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        KeyMapping.Category category = KeyMapping.Category.register(id("main"));
+        DiscThrow.register(category);
         KeyMapping open = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.reaperskins.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT,
-                KeyMapping.Category.register(id("main"))));
+                category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (open.consumeClick()) {
                 if (client.screen == null) client.setScreen(new SkinScreen(-1));
