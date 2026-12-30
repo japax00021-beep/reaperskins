@@ -33,7 +33,7 @@ public class Hail {
         if (client.isPaused()) return;
         if (cooldown > 0) cooldown--;
         if (ReaperSkins.selected[2].equals("legendary_3d") && RANDOM.nextInt(6) == 0
-                && client.player.getMainHandItem().getHoverName().getString().trim().equals("CANDY CANE")) {
+                && client.player.getMainHandItem().getHoverName().getString().trim().equals("THE CANDY CANE")) {
             client.level.addParticle(ParticleTypes.SNOWFLAKE, client.player.getX() + RANDOM.nextGaussian() * 0.5,
                     client.player.getY() + 0.8 + RANDOM.nextDouble(), client.player.getZ() + RANDOM.nextGaussian() * 0.5,
                     0, 0, 0);

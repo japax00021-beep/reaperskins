@@ -26,7 +26,7 @@ public class Boom {
         if (client.isPaused()) return;
         if (cooldown > 0) cooldown--;
         if (cooldown == 0 && client.screen == null && client.options.keyUse.isDown()
-                && client.player.getMainHandItem().getHoverName().getString().trim().equals("CANDY CANE")) {
+                && client.player.getMainHandItem().getHoverName().getString().trim().equals("THE CANDY CANE")) {
             cooldown = COOLDOWN;
             left = SHOTS;
             wait = 0;

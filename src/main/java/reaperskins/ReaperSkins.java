@@ -14,7 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class ReaperSkins implements ClientModInitializer {
-    public static final String[] ITEMS = {"REAPER SWORD", "FROST BATTLE-AXE", "CANDY CANE"};
+    public static final String[] ITEMS = {"REAPER SWORD", "FROST BATTLE-AXE", "THE CANDY CANE"};
     public static final String[] ORIGINALS = {"reaper_original", "frost_original", "candy_original"};
     public static final String[][][] SKINS = {
             {{"original", "Original"}, {"ghost", "Ghost Reaper"}, {"dark", "Dark Reaper"}, {"smooth", "Smooth Scythe"}},
