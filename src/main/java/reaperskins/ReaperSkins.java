@@ -14,12 +14,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class ReaperSkins implements ClientModInitializer {
-    public static final String[] ITEMS = {"REAPER SWORD", "FROST BATTLE-AXE"};
-    public static final String[] ORIGINALS = {"reaper_original", "frost_original"};
+    public static final String[] ITEMS = {"REAPER SWORD", "FROST BATTLE-AXE", "CANDY CANE"};
+    public static final String[] ORIGINALS = {"reaper_original", "frost_original", "candy_original"};
     public static final String[][][] SKINS = {
             {{"original", "Original"}, {"ghost", "Ghost Reaper"}, {"dark", "Dark Reaper"}, {"smooth", "Smooth Scythe"}},
-            {{"original", "Original"}, {"glacier", "Glacier"}, {"deepfrost", "Deep Frost"}, {"crystal", "Crystal"}}};
-    public static final String[] selected = {"original", "original"};
+            {{"original", "Original"}, {"glacier", "Glacier"}, {"deepfrost", "Deep Frost"}, {"crystal", "Crystal"},
+             {"glacier_3d", "Glacier 3D"}, {"deepfrost_3d", "Deep Frost 3D"}, {"crystal_3d", "Crystal 3D"}},
+            {{"original", "Original"}, {"peppermint", "Peppermint"}, {"mint", "Frosted Mint"}, {"krampus", "Krampus"},
+             {"peppermint_3d", "Peppermint 3D"}, {"mint_3d", "Frosted Mint 3D"}, {"krampus_3d", "Krampus 3D"}, {"legendary_3d", "Legendary 3D"}}};
+    public static final String[] selected = {"original", "original", "original"};
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath("reaperskins", path);
@@ -41,6 +44,7 @@ public class ReaperSkins implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Hail.register();
+        Boom.register();
         try {
             if (Files.exists(file())) {
                 var lines = Files.readAllLines(file());
