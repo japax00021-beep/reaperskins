@@ -45,6 +45,7 @@ public class ReaperSkins implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Hail.register();
+        AutoMine.register();
         SpearCombo.register();
         Boom.register();
         try {
